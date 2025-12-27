@@ -27,7 +27,7 @@ def test_fill_from_fallback_when_model_invalid(monkeypatch):
 
     monkeypatch.setattr(generative, '_call_model', fake_call)
     # Provide a deterministic fallback
-    monkeypatch.setattr(generative, '_fallback_generate', lambda theme, genre, count: ["Neon Echo", "Velvet Drive", "Crimson Sky"])
+    monkeypatch.setattr(generative, '_fallback_generate', lambda theme, genre, count, seed=None: ["Neon Echo", "Velvet Drive", "Crimson Sky"])
 
     names = generative.generate_band_names('theme', 'genre', 3, api_key='dummy')
     assert len(names) == 3

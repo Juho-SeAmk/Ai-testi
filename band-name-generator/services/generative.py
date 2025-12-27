@@ -16,18 +16,66 @@ ADJECTIVES = ["Neon", "Broken", "Silent", "Crimson", "Electric", "Astral", "Velv
 NOUNS = ["Ritual", "Sky", "Echo", "Rangers", "Union", "Signals", "Drive", "Engine", "Voyage"]
 
 
-def _fallback_generate(theme: str, genre: str, count: int = 10) -> List[str]:
-    """Simple deterministic fallback generator used when API is unavailable."""
-    names = []
-    i = 0
-    while len(names) < count and i < 500:
-        a = ADJECTIVES[i % len(ADJECTIVES)]
-        n = NOUNS[(i * 7) % len(NOUNS)]
-        candidate = f"{a} {n}"
-        if candidate not in names:
-            names.append(candidate)
-        i += 1
-    return names[:count]
+import random
+
+
+def _fallback_generate(theme: str, genre: str, count: int = 10, seed: Optional[int] = None) -> List[str]:
+    """Generate simple but varied fallback names.
+
+    Uses a local Random instance so behavior can be deterministic when a seed is provided (useful for tests).
+    The generator mixes adjectives, nouns, and infuses parts of theme/genre to increase variety.
+    """
+    rnd = random.Random(seed)
+
+    theme_tokens = [t for t in ''.join(c if c.isalnum() else ' ' for c in (theme or '')).split() if t]
+    genre_tokens = [t for t in ''.join(c if c.isalnum() else ' ' for c in (genre or '')).split() if t]
+
+    pool_adj = ADJECTIVES[:]
+    pool_noun = NOUNS[:]
+
+    # Expand pools slightly with theme/genre tokens
+    for t in theme_tokens + genre_tokens:
+        cap = t.capitalize()
+        if cap not in pool_adj:
+            pool_adj.append(cap)
+        if cap not in pool_noun:
+            pool_noun.append(cap)
+
+    names = set()
+    attempts = 0
+    while len(names) < count and attempts < count * 20:
+        # pick pattern
+        pattern = rnd.choice(['A N', 'A N', 'N', 'A N N', 'A'])
+        parts = []
+        for tok in pattern.split():
+            if tok == 'A':
+                parts.append(rnd.choice(pool_adj))
+            elif tok == 'N':
+                parts.append(rnd.choice(pool_noun))
+        candidate = ' '.join(parts)
+
+        # optionally append a short numeric or roman suffix with low probability
+        if rnd.random() < 0.08:
+            candidate = f"{candidate} {rnd.randint(2, 99)}"
+
+        # sanitize & validate
+        candidate = _sanitize_name(candidate)
+        if _is_valid_name(candidate):
+            names.add(candidate)
+        attempts += 1
+
+    # If not enough unique names, fall back to deterministic filler
+    if len(names) < count:
+        i = 0
+        while len(names) < count and i < 500:
+            a = ADJECTIVES[i % len(ADJECTIVES)]
+            n = NOUNS[(i * 7) % len(NOUNS)]
+            candidate = _sanitize_name(f"{a} {n}")
+            if _is_valid_name(candidate):
+                names.add(candidate)
+            i += 1
+
+    return list(names)[:count]
 
 
 def _parse_names_from_model_output(text: str) -> List[str]:
@@ -98,7 +146,7 @@ def _is_valid_name(name: str) -> bool:
     return True
 
 
-def generate_band_names(theme: str, genre: str, count: int = 6, api_key: Optional[str] = None, allow_fallback: bool = True) -> List[str]:
+def generate_band_names(theme: str, genre: str, count: int = 6, api_key: Optional[str] = None, allow_fallback: bool = True, seed: Optional[int] = None) -> List[str]:
     """Generate band names using Google Generative API or fallback with validation.
 
     Ensures names are unique, <= MAX_NAME_WORDS words, and max length. Will attempt to fill
@@ -129,7 +177,7 @@ def generate_band_names(theme: str, genre: str, count: int = 6, api_key: Optiona
 
     # If not enough valid names, try to fill with fallback
     if len(processed) < count and allow_fallback:
-        fallback_candidates = _fallback_generate(theme, genre, count * 3)
+        fallback_candidates = _fallback_generate(theme, genre, count * 3, seed=seed)
         for f in fallback_candidates:
             s = _sanitize_name(f)
             if _is_valid_name(s) and s not in processed:
