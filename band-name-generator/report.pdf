@@ -1,0 +1,203 @@
+%PDF-1.4
+
+1 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+
+2 0 obj
+<< /Length 2769 >>
+2769
+stream
+BT
+/F1 12 Tf
+72 750 Td
+(# Band Name Generator — Project Report) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(## Objective) Tj
+0 -14 Td
+(Build a small web application that demonstrates practical use of generative models \(LLMs\)) Tj
+0 -14 Td
+(by producing band names based on user-provided *theme* and *genre*. The project should) Tj
+0 -14 Td
+(show prompt design, input sanitization, testing and secure API usage.) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(## Design) Tj
+0 -14 Td
+(- Backend: Flask app exposes `/generate` endpoint. Core logic in `services/generative.py`.) Tj
+0 -14 Td
+(- Frontend: Minimal single-page HTML that posts theme/genre to backend.) Tj
+0 -14 Td
+(- Integration: Google AI Studio generative model \(optional, via `GOOGLE_AI_API_KEY`\).) Tj
+0 -14 Td
+(Local fallback implemented for offline/testing.) Tj
+0 -14 Td
+(- Validation: Names restricted to ≤ 3 words and ≤ 30 characters and must be unique.) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(## Prompt engineering) Tj
+0 -14 Td
+(Tried a concise instruction style asking for JSON array of strings. Example prompt:) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(```) Tj
+0 -14 Td
+(Generate 6 short, memorable band names inspired by the theme 'space' and genre) Tj
+0 -14 Td
+('synthwave'. Keep names ≤ 3 words, avoid profanity, ensure uniqueness. Return as a JSON) Tj
+0 -14 Td
+(array of strings. Example: ["X", "Y"]) Tj
+0 -14 Td
+(```) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(Rationale: Asking for JSON makes parsing reliable and explicit constraints \(word count,) Tj
+0 -14 Td
+(profanity\) reduce post-processing.) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(## Experiments) Tj
+0 -14 Td
+(- Mocked model outputs were tested \(JSON candidate, `text` field, newline lists\). The) Tj
+0 -14 Td
+(parsing logic handles these formats.) Tj
+0 -14 Td
+(- When the model output contains invalid names \(too long or too many words\), fallback) Tj
+0 -14 Td
+(generation fills the remainder.) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(## Tests and results) Tj
+0 -14 Td
+(- Unit tests cover: fallback behavior, parsing logic, validation & sanitation, endpoint) Tj
+0 -14 Td
+(behavior, and mocked model responses.) Tj
+0 -14 Td
+(- Current test suite: 10 tests, all passing locally.) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(## Limitations) Tj
+0 -14 Td
+(- The project uses a simple deterministic fallback generator; future work could use more) Tj
+0 -14 Td
+(sophisticated grammar-based generation.) Tj
+0 -14 Td
+(- No rate-limiting or quotas implemented; in production you should add caching and) Tj
+0 -14 Td
+(request throttling.) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(## Security and ethics) Tj
+0 -14 Td
+(- API key must be stored securely \(environment variables or secret manager\).) Tj
+0 -14 Td
+(- Avoid sending private or sensitive data to generative services.) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(## How to generate a PDF for submission) Tj
+0 -14 Td
+ET
+
+endstream
+endobj
+
+3 0 obj
+<< /Length 775 >>
+775
+stream
+BT
+/F1 12 Tf
+72 750 Td
+(If your course requires a PDF report, convert with pandoc:) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(```bash) Tj
+0 -14 Td
+(pandoc REPORT.md -o report.pdf) Tj
+0 -14 Td
+(```) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(---) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(## Files to submit) Tj
+0 -14 Td
+(- `app.py`, `services/generative.py`, `templates/index.html`, `tests/`, `Dockerfile`,) Tj
+0 -14 Td
+(`README.md`, `REPORT.md` \(or PDF\)) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(---) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(## Conclusions) Tj
+0 -14 Td
+(The project demonstrates practical prompt engineering, safe API integration and) Tj
+0 -14 Td
+(validation techniques appropriate for a short course assignment. It is ready to be pushed) Tj
+0 -14 Td
+(to GitHub and submitted with `.md` or PDF report files.) Tj
+0 -14 Td
+ET
+
+endstream
+endobj
+
+4 0 obj
+<< /Type /Page /Parent 6 0 R /Resources << /Font << /F1 1 0 R >> >> /Contents 2 0 R /MediaBox [0 0 612 792] >>
+endobj
+
+5 0 obj
+<< /Type /Page /Parent 6 0 R /Resources << /Font << /F1 1 0 R >> >> /Contents 3 0 R /MediaBox [0 0 612 792] >>
+endobj
+
+6 0 obj
+<< /Type /Pages /Kids [4 0 R 5 0 R] /Count 2 >>
+endobj
+
+7 0 obj
+<< /Type /Catalog /Pages 6 0 R >>
+endobj
+
+xref
+
+0 8
+
+0000000000 65535 f 
+
+0000000009 00000 n 
+
+0000000080 00000 n 
+
+0000002907 00000 n 
+
+0000003738 00000 n 
+
+0000003865 00000 n 
+
+0000003992 00000 n 
+
+0000004056 00000 n 
+
+trailer
+<< /Size 8 /Root 7 0 R >>
+startxref
+4106
+%%EOF
