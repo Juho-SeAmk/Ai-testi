@@ -106,6 +106,12 @@ If you want to regenerate the PDF locally you can convert with pandoc if install
 pandoc REPORT.md -o report.pdf
 ```
 
+## For instructors
+There's a short one-page guide `INSTRUCTOR.md` with step-by-step instructions to run and test the app locally (no API key required — the app uses a fallback generator for offline testing). There are also convenience scripts in `scripts/`:
+- `scripts/run_local.ps1` — PowerShell helper (Windows)
+- `scripts/run_local.sh` — Bash helper (macOS / Linux)
+
+Use these tools to make the app testing and grading quick and simple.
 ---
 
 ## Next steps (optional)
